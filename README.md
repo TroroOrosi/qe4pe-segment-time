@@ -6,9 +6,8 @@ Public data: https://huggingface.co/datasets/gsarti/qe4pe (checked at revision `
 
 | To do | Command |
 |---|---|
-| See the problem in the released CSV | `python check_released_columns.py processed_main.csv` |
+| See the problem in the released CSV | `python check_released_columns.py processed_main.csv` (also reads `processed_pretask.csv` and `processed_posttask.csv`) |
 | Rebuild the seconds per segment | `python rebuild_segment_time.py QE4PE_FOLDER out.csv` |
-| Compare the two released clocks | `python two_clocks.py processed_main.csv` |
 | Make the two tables below | `python make_tables.py QE4PE_FOLDER OUT_FOLDER` |
 | Rebuild with two other reading-time rules | `python other_rules.py QE4PE_FOLDER segments_two_columns.csv OUT_FOLDER` |
 | Refit the time model of Table 8 | `Rscript refit_table8.R slim.csv` |
@@ -21,6 +20,6 @@ Public data: https://huggingface.co/datasets/gsarti/qe4pe (checked at revision `
 
 The rebuilt seconds are estimates. They add up to the document time, but the logs do not say which segment was being read between two actions.
 
-The two tables are derived from the QE4PE dataset by Gabriele Sarti et al. (Apache-2.0, link above).
+The two tables are derived from the QE4PE dataset by Gabriele Sarti et al. (Apache-2.0, link above), with the changes described here. The scripts are under the same licence, see `LICENSE`.
 
 An AI wrote the scripts and ran them. No person has repeated the runs yet.
